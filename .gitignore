@@ -6,3 +6,4 @@ __pycache__/
 HW03_Unit_Test_Agents/qwen3/
 # Веса для локальной сдачи. Ноутбук умеет загружать их и без архива.
 HW03_Unit_Test_Agents/qwen3.zip
+/outputs/*/presentations/

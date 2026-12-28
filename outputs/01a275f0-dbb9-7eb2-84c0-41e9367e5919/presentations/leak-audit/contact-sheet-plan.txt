@@ -1,1 +1,0 @@
-Cover in dark ink; excerpt of data with duration highlighted; editorial list of real tools; attached diagram centered around controller; large uncropped app result with separate live demonstration; two comparative ROC-AUC rows; numerical matrix; measured planner ablation; a last worked example and Q&A on dark ink.

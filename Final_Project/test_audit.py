@@ -10,6 +10,7 @@ import pandas as pd
 from app import app
 from audit import audit, split_plan
 from datasets import example
+from evaluate_agent import permutation_drop, summarize
 
 
 def check(case):
@@ -18,6 +19,28 @@ def check(case):
 
 
 class AuditTests(unittest.TestCase):
+    def test_permutation(self):
+        table, roles = example("copy")
+        # Перемешивание копии ответа должно снижать качество уже обученной модели.
+        self.assertGreater(permutation_drop(table, **roles), 0.1)
+
+    def test_evaluation_counts_tables_not_steps(self):
+        frame = pd.DataFrame({
+            "actual": [True, False, True], "pearson": [False]*3, "tree": [True]*3,
+            "fixed": [True, True, False], "qwen": [True, True, True],
+            "permutation": [True, False, False],
+            "trials": ["a|b|split", "a|c|split", "a|b|split"],
+            "fixed_trials": ["a|b|split", "a|b|split", "b|a|split"],
+            "seconds": [1, 3, 5], "fixed_seconds": [1, 2, 3],
+        })
+        result = summarize(frame)
+        self.assertEqual(result["plans_changed"], 2)
+        self.assertEqual(result["feature_sets_changed"], 1)
+        self.assertEqual(result["decisions_changed"], 1)
+        f1 = {row["method"]: row["f1"] for row in result["scores"]}
+        self.assertAlmostEqual(f1["qwen"], 0.8)
+        self.assertAlmostEqual(f1["permutation"], 2/3)
+
     def test_browser_stream(self):
         response = app.test_client().post(
             "/audit", data={"case": "groups", "mode": "fixed"},
@@ -69,7 +92,7 @@ class AuditTests(unittest.TestCase):
         tr, te = folds[0]
         self.assertEqual(kind, "group")
         self.assertFalse(set(df.client.iloc[tr]) & set(df.client.iloc[te]))
-        self.assertGreater(common, 0.9)
+        self.assertEqual(common, 228 / 240)
         self.assertTrue(check("groups")["split_flag"])
         self.assertEqual(check("duplicates")["kind"], "duplicates")
 

@@ -1,5 +1,0 @@
-Authors, request and previous project's 9 slides. Information in the previous slides was checked against local files.
-Data: S. Moro, P. Cortez, P. Rita, UCI Bank Marketing. https://doi.org/10.24432/C5K306, bank-additional.csv and bank-additional-names.txt. Rows 1, 2 and 20 in data/bank.csv. UCI documentation confirms duration not available at inference.
-Tools and official source links previously consulted https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler-analyses.html, https://docs.deepchecks.com/stable/tabular/auto_checks/train_test_validation/index.html, https://scikit-learn.org/stable/modules/cross_validation.html.
-System: app.py, audit.py, planner.py. Qwen3 0.6B CPU INT4. UI screenshot from a real local Edge run with 4119 rows.
-Metrics from results/bank.json, groups.json, strong.json, metrics.json, trials.csv. 35 distinct feature sets changed out of 40 from comparing trials and fixed_trials as unordered sets. Group ids occur four times each in synthetic data; 228/240 test rows overlap with training clients (95%). No commercial tool tested or external logo used.

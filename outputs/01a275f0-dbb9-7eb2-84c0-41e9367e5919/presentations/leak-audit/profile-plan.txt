@@ -1,1 +1,0 @@
-Create, full restyle of our previous project deck requested by its authors. Engineering-platform primary and technical defense secondary. Original layouts intentionally replaced. Need UML, measured evaluation, actual browser run, source data examples. Reuse user-provided group and names. No speculative claims or invented photographs.
