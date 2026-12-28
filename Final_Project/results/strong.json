@@ -1,0 +1,112 @@
+{
+  "rows": 960,
+  "features": 6,
+  "target": "y",
+  "group": null,
+  "time": null,
+  "mode": "qwen",
+  "kind": "cv",
+  "split": "Стратифицированная CV, 3 части",
+  "overlap": null,
+  "trace": [
+    {
+      "source": "top",
+      "feature": "score",
+      "auc": 0.4643006117908788,
+      "delta": 0.5078559510567296,
+      "flag": true,
+      "choices": [
+        "Remove score (single AUC 0.975)",
+        "Remove balance (single AUC 0.534)",
+        "Remove activity (single AUC 0.504)",
+        "Remove rate (single AUC 0.491)",
+        "Remove visits_z (single AUC 0.489)",
+        "Revalidate: 3-fold CV"
+      ]
+    },
+    {
+      "source": "qwen",
+      "feature": "activity",
+      "auc": 0.9763973859844272,
+      "delta": -0.004240823136818728,
+      "flag": false,
+      "choices": [
+        "Remove balance (single AUC 0.534)",
+        "Remove activity (single AUC 0.504)",
+        "Remove rate (single AUC 0.491)",
+        "Remove visits_z (single AUC 0.489)",
+        "Revalidate: 3-fold CV"
+      ]
+    },
+    {
+      "source": "qwen",
+      "feature": "rate",
+      "auc": 0.9750069521690767,
+      "delta": -0.002850389321468305,
+      "flag": false,
+      "choices": [
+        "Remove balance (single AUC 0.534)",
+        "Remove rate (single AUC 0.491)",
+        "Remove visits_z (single AUC 0.489)",
+        "Revalidate: 3-fold CV"
+      ]
+    },
+    {
+      "source": "required",
+      "feature": null,
+      "auc": 0.9756949737225679,
+      "delta": -0.00353841087495943,
+      "flag": false,
+      "choices": [
+        "Remove balance (single AUC 0.534)",
+        "Remove visits_z (single AUC 0.489)",
+        "Revalidate: 3-fold CV"
+      ]
+    }
+  ],
+  "baseline": 0.9721565628476084,
+  "controlled": 0.4643006117908788,
+  "resplit": 0.9756949737225679,
+  "joint": 0.5032126270758218,
+  "final": 0.4643006117908788,
+  "delta": 0.5078559510567296,
+  "suspects": [
+    "score"
+  ],
+  "ranking": [
+    {
+      "feature": "score",
+      "single": 0.9752386911383017,
+      "corr": 0.7846015094435435
+    },
+    {
+      "feature": "balance",
+      "single": 0.5344364108268447,
+      "corr": 0.026371960205901476
+    },
+    {
+      "feature": "activity",
+      "single": 0.5037773451983686,
+      "corr": 0.035321515265336466
+    },
+    {
+      "feature": "rate",
+      "single": 0.4914024842417501,
+      "corr": 0.03520231443743106
+    },
+    {
+      "feature": "visits_z",
+      "single": 0.4888185947348906,
+      "corr": 0.02319426347790968
+    },
+    {
+      "feature": "age_z",
+      "single": 0.4793404708935854,
+      "corr": 0.036664573396509206
+    }
+  ],
+  "risk": true,
+  "split_flag": false,
+  "fits": 11,
+  "seconds": 6.964
+}

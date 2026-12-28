@@ -1,0 +1,182 @@
+{
+  "rows": 4119,
+  "features": 20,
+  "target": "y",
+  "group": null,
+  "time": null,
+  "mode": "qwen",
+  "kind": "cv",
+  "split": "Стратифицированная CV, 3 части",
+  "overlap": null,
+  "trace": [
+    {
+      "source": "top",
+      "feature": "duration",
+      "auc": 0.740515918587931,
+      "delta": 0.16930930988892212,
+      "flag": true,
+      "choices": [
+        "Remove duration (single AUC 0.805)",
+        "Remove nr.employed (single AUC 0.762)",
+        "Remove euribor3m (single AUC 0.757)",
+        "Remove emp.var.rate (single AUC 0.746)",
+        "Remove cons.conf.idx (single AUC 0.691)",
+        "Revalidate: 3-fold CV"
+      ]
+    },
+    {
+      "source": "qwen",
+      "feature": "euribor3m",
+      "auc": 0.9103560089171114,
+      "delta": -0.0005307804402583383,
+      "flag": false,
+      "choices": [
+        "Remove nr.employed (single AUC 0.762)",
+        "Remove euribor3m (single AUC 0.757)",
+        "Remove emp.var.rate (single AUC 0.746)",
+        "Remove cons.conf.idx (single AUC 0.691)",
+        "Revalidate: 3-fold CV"
+      ]
+    },
+    {
+      "source": "qwen",
+      "feature": "emp.var.rate",
+      "auc": 0.9158326980052306,
+      "delta": -0.006007469528377496,
+      "flag": false,
+      "choices": [
+        "Remove nr.employed (single AUC 0.762)",
+        "Remove emp.var.rate (single AUC 0.746)",
+        "Remove cons.conf.idx (single AUC 0.691)",
+        "Revalidate: 3-fold CV"
+      ]
+    },
+    {
+      "source": "required",
+      "feature": null,
+      "auc": 0.898251573038681,
+      "delta": 0.011573655438172126,
+      "flag": false,
+      "choices": [
+        "Remove nr.employed (single AUC 0.762)",
+        "Remove cons.conf.idx (single AUC 0.691)",
+        "Revalidate: 3-fold CV"
+      ]
+    }
+  ],
+  "baseline": 0.9098252284768531,
+  "controlled": 0.740515918587931,
+  "resplit": 0.898251573038681,
+  "joint": 0.73342958911896,
+  "final": 0.740515918587931,
+  "delta": 0.16930930988892212,
+  "suspects": [
+    "duration"
+  ],
+  "ranking": [
+    {
+      "feature": "duration",
+      "single": 0.8052860820407336,
+      "corr": 0.4211361455271784
+    },
+    {
+      "feature": "nr.employed",
+      "single": 0.7620773947963296,
+      "corr": 0.3531959392472689
+    },
+    {
+      "feature": "euribor3m",
+      "single": 0.7574240041892594,
+      "corr": 0.2963138184329728
+    },
+    {
+      "feature": "emp.var.rate",
+      "single": 0.7464008892755238,
+      "corr": 0.27905717375678196
+    },
+    {
+      "feature": "cons.conf.idx",
+      "single": 0.6908601302778762,
+      "corr": 0.07220750730610066
+    },
+    {
+      "feature": "cons.price.idx",
+      "single": 0.6628756650265321,
+      "corr": 0.08700008407125222
+    },
+    {
+      "feature": "poutcome",
+      "single": 0.6331721662183756,
+      "corr": 0.0
+    },
+    {
+      "feature": "previous",
+      "single": 0.6290715282938143,
+      "corr": 0.2729488393080535
+    },
+    {
+      "feature": "month",
+      "single": 0.6155133336182544,
+      "corr": 0.0
+    },
+    {
+      "feature": "pdays",
+      "single": 0.6080116941730418,
+      "corr": 0.3347022986325519
+    },
+    {
+      "feature": "contact",
+      "single": 0.6013932383397188,
+      "corr": 0.0
+    },
+    {
+      "feature": "job",
+      "single": 0.5808881387115408,
+      "corr": 0.0
+    },
+    {
+      "feature": "age",
+      "single": 0.5677729360338339,
+      "corr": 0.042037983384848904
+    },
+    {
+      "feature": "education",
+      "single": 0.5508292640166247,
+      "corr": 0.0
+    },
+    {
+      "feature": "campaign",
+      "single": 0.5502175453036041,
+      "corr": 0.07815371814451473
+    },
+    {
+      "feature": "default",
+      "single": 0.5454419430746019,
+      "corr": 0.0
+    },
+    {
+      "feature": "marital",
+      "single": 0.5449252219971957,
+      "corr": 0.0
+    },
+    {
+      "feature": "day_of_week",
+      "single": 0.49629896966555315,
+      "corr": 0.0
+    },
+    {
+      "feature": "housing",
+      "single": 0.4894258368753162,
+      "corr": 0.0
+    },
+    {
+      "feature": "loan",
+      "single": 0.4880451184053976,
+      "corr": 0.0
+    }
+  ],
+  "risk": true,
+  "split_flag": false,
+  "fits": 11,
+  "seconds": 14.666
+}

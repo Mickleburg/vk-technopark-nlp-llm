@@ -1,0 +1,110 @@
+{
+  "rows": 960,
+  "features": 6,
+  "target": "y",
+  "group": null,
+  "time": null,
+  "mode": "qwen",
+  "kind": "duplicates",
+  "split": "Дубликаты в одной группе",
+  "overlap": 0.95,
+  "trace": [
+    {
+      "source": "top",
+      "feature": "score",
+      "auc": 0.997770190230646,
+      "delta": -0.01658421015957079,
+      "flag": false,
+      "choices": [
+        "Remove score (single AUC 0.799)",
+        "Remove balance (single AUC 0.677)",
+        "Remove visits_z (single AUC 0.587)",
+        "Remove rate (single AUC 0.552)",
+        "Remove age_z (single AUC 0.526)",
+        "Revalidate: group duplicates"
+      ]
+    },
+    {
+      "source": "qwen",
+      "feature": "visits_z",
+      "auc": 0.997770190230646,
+      "delta": -0.01658421015957079,
+      "flag": false,
+      "choices": [
+        "Remove balance (single AUC 0.677)",
+        "Remove visits_z (single AUC 0.587)",
+        "Remove rate (single AUC 0.552)",
+        "Remove age_z (single AUC 0.526)",
+        "Revalidate: group duplicates"
+      ]
+    },
+    {
+      "source": "qwen",
+      "feature": "rate",
+      "auc": 0.9983276426729844,
+      "delta": -0.01714166260190919,
+      "flag": false,
+      "choices": [
+        "Remove balance (single AUC 0.677)",
+        "Remove rate (single AUC 0.552)",
+        "Remove age_z (single AUC 0.526)",
+        "Revalidate: group duplicates"
+      ]
+    },
+    {
+      "source": "required",
+      "feature": null,
+      "auc": 0.6017797552836485,
+      "delta": 0.3794062247874267,
+      "flag": true,
+      "choices": [
+        "Remove balance (single AUC 0.677)",
+        "Remove age_z (single AUC 0.526)",
+        "Revalidate: group duplicates"
+      ]
+    }
+  ],
+  "baseline": 0.9811859800710752,
+  "controlled": 0.9811859800710752,
+  "resplit": 0.6017797552836485,
+  "joint": 0.6017797552836485,
+  "final": 0.6017797552836485,
+  "delta": 0.3794062247874267,
+  "suspects": [],
+  "ranking": [
+    {
+      "feature": "score",
+      "single": 0.7988990314263814,
+      "corr": 0.4657058259359645
+    },
+    {
+      "feature": "balance",
+      "single": 0.6771769679232573,
+      "corr": 0.2511745989619603
+    },
+    {
+      "feature": "visits_z",
+      "single": 0.5869393538197106,
+      "corr": 0.07317239284944395
+    },
+    {
+      "feature": "rate",
+      "single": 0.5518430771374817,
+      "corr": 0.016430400494093778
+    },
+    {
+      "feature": "age_z",
+      "single": 0.5263512414930435,
+      "corr": 0.05578018254716528
+    },
+    {
+      "feature": "activity",
+      "single": 0.5217522588437506,
+      "corr": 0.03583793660828312
+    }
+  ],
+  "risk": true,
+  "split_flag": true,
+  "fits": 5,
+  "seconds": 4.478
+}

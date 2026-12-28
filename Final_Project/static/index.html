@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeakCheck | Проверка утечек данных</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<header>
+  <form id="form">
+    <div class="tools">
+      <div class="brand">LeakCheck</div>
+      <label>Данные
+        <select id="case" name="case">
+          <option value="bank">Bank Marketing (UCI)</option>
+          <optgroup label="Примеры на искусственных данных">
+            <option value="groups">Повторные клиенты</option>
+            <option value="mixed">Две копии ответа</option>
+            <option value="strong">Сильный доступный признак</option>
+            <option value="time">Прогноз на будущие даты</option>
+            <option value="duplicates">Дубликаты строк</option>
+            <option value="copy">Копия ответа</option>
+            <option value="proxy">Нелинейная зависимость от цели</option>
+            <option value="clean">Контроль без утечки</option>
+          </optgroup>
+          <option value="custom">Загрузить свой CSV</option>
+        </select>
+      </label>
+      <label>Порядок проверок
+        <select name="mode" id="mode">
+          <option value="qwen">С участием Qwen3 0.6B</option>
+          <option value="fixed">По рейтингу признаков</option>
+        </select>
+      </label>
+      <button id="submit" type="submit">Запустить проверку</button>
+    </div>
+    <div id="custom" hidden>
+      <label>CSV в UTF-8, до 8 МБ<input type="file" id="file" name="file" accept=".csv,text/csv"></label>
+      <label>Целевой столбец<select name="target" id="target"></select></label>
+      <label>Группировать по<select name="group" id="group"></select></label>
+      <label>Упорядочить по времени<select name="time" id="time"></select></label>
+    </div>
+  </form>
+</header>
+<main>
+  <div class="statusline">
+    <span id="status" role="status"></span>
+    <a id="download" download="leakcheck.json" hidden>Скачать отчёт в JSON</a>
+  </div>
+  <section id="report" hidden>
+    <h1 id="headline"></h1>
+    <p id="meaning"></p>
+    <section id="results" aria-label="Сравнение экспериментов">
+      <div class="line legend">
+        <span>Эксперимент</span><div id="scale"></div><span>ROC-AUC</span><span>Изменение</span><span>Как выбрали шаг</span>
+      </div>
+      <div id="experiments"></div>
+      <div id="after"></div>
+    </section>
+    <div id="metadata"></div>
+    <p id="cross" hidden></p>
+    <div id="supplement" hidden>
+      <details>
+        <summary>Как агент выбрал признаки</summary>
+        <p>Для каждого признака мы обучили отдельное дерево на трёх разбиениях обучающей выборки. Первым проверили признак с самой высокой средней ROC-AUC.</p>
+        <div id="actions"></div>
+        <table><thead><tr><th>Признак</th><th>ROC-AUC дерева</th><th>|r| Пирсона</th></tr></thead><tbody id="ranking"></tbody></table>
+      </details>
+      <details>
+        <summary>Как читать результаты</summary>
+        <p>В каждой строке мы обучаем Extra Trees заново с тем же seed. При исключении одного столбца тестовые строки остаются прежними. Изменение показывает разницу с исходной моделью. Положительное число означает рост ROC-AUC. Для расчёта разницы используем значения до округления.</p>
+        <p>Мы проверяем признак вручную, если его собственная ROC-AUC достигает 0,90. Ещё один повод для проверки возникает, когда она не ниже 0,75 и без признака общая ROC-AUC падает хотя бы на 0,06. При разделении по группам или времени смотрим на падение от 0,08. Пороги выбрали для этих экспериментов.</p>
+        <p>Если выделено несколько признаков, удаляем их вместе и снова обучаем модель. Для групп и времени учитываем новое разбиение. В остальных случаях кросс-валидация даёт отдельную оценку устойчивости. Большая разница возможна и без утечки.</p>
+        <p>Расчёты выполняются на этом компьютере. Исходный CSV не меняется.</p>
+      </details>
+    </div>
+  </section>
+</main>
+</body>
+</html>

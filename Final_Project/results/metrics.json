@@ -1,0 +1,48 @@
+{
+  "scores": [
+    {
+      "method": "pearson",
+      "tp": 10,
+      "fp": 0,
+      "fn": 20,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5
+    },
+    {
+      "method": "tree",
+      "tp": 15,
+      "fp": 5,
+      "fn": 15,
+      "tn": 5,
+      "precision": 0.75,
+      "recall": 0.5,
+      "f1": 0.6
+    },
+    {
+      "method": "fixed",
+      "tp": 30,
+      "fp": 5,
+      "fn": 0,
+      "tn": 5,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1": 0.9230769230769231
+    },
+    {
+      "method": "qwen",
+      "tp": 30,
+      "fp": 5,
+      "fn": 0,
+      "tn": 5,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1": 0.9230769230769231
+    }
+  ],
+  "runs": 40,
+  "seconds": 5.510999999999999,
+  "fixed_seconds": 1.455,
+  "plans_changed": 40
+}
